@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pandoma — Perfume &amp; Matières Premières</title>
+  <meta name="description" content="Pandoma is a small niche perfume house and a dealer in raw perfumery materials from around the world — oud, orris, saffron, frankincense and more, sold by the lot. No. 01 sold out." />
+  <meta property="og:title" content="Pandoma — Perfume &amp; Matières Premières" />
+  <meta property="og:description" content="Perfume, and the raw matter it's made from. No. 01 sold out." />
+  <meta property="og:image" content="assets/hero.jpg" />
+  <meta name="robots" content="noindex, nofollow" />
+  <script>try{if(sessionStorage.getItem('pandoma-ok')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+  <style>
+    html.locked body > *:not(.gate){display:none!important}
+    html:not(.locked) .gate{display:none}
+    .gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#F2ECE2;color:#1D1B18;font-family:"Instrument Sans",system-ui,sans-serif;padding:24px}
+    .gate__box{width:min(380px,100%);text-align:center}
+    .gate__mark{width:26px;height:42px;margin:0 auto 22px;display:block}
+    .gate__word{font-family:"Italiana",Didot,serif;font-size:26px;letter-spacing:.34em;margin-right:-.34em}
+    .gate__sub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A443C;margin:14px 0 34px}
+    .gate form{display:flex}
+    .gate input{flex:1;min-width:0;height:50px;border:1px solid #1D1B18;border-right:0;background:transparent;font:inherit;font-size:20px;letter-spacing:.5em;text-align:center;color:#1D1B18;outline:none;border-radius:0}
+    .gate button{height:50px;padding:0 22px;background:#1D1B18;color:#F2ECE2;border:0;font:inherit;font-size:14px;cursor:pointer;border-radius:0}
+    .gate button:hover{background:#A23B24}
+    .gate__err{min-height:1.4em;margin-top:12px;font-size:13px;color:#A23B24}
+    .gate.shake form{animation:gshake .4s}
+    @keyframes gshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  </style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Italiana&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="gate" id="gate">
+    <div class="gate__box">
+      <svg class="gate__mark" viewBox="0 0 60 96"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="34" cy="28" r="22"/><ellipse cx="34" cy="28" rx="9" ry="22"/><line x1="12" y1="28" x2="56" y2="28"/><line x1="12" y1="28" x2="12" y2="86"/></g><circle cx="12" cy="89.5" r="2.6" fill="#A23B24"/></svg>
+      <div class="gate__word">PANDOMA</div>
+      <p class="gate__sub">Private preview — enter code</p>
+      <form id="gate-form"><input id="gate-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Access code" autofocus /><button type="submit">Enter</button></form>
+      <p class="gate__err" id="gate-err" role="status"></p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var H='35041ec21b0be43fcc811118982e23e71df122c6732578cd8e7e1339890a97cf', f=document.getElementById('gate-form'), g=document.getElementById('gate');
+    async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+    f.addEventListener('submit',async function(e){e.preventDefault();var v=document.getElementById('gate-pin').value.trim();
+      if(await sha(v)===H){try{sessionStorage.setItem('pandoma-ok','1')}catch(_){}document.documentElement.classList.remove('locked');window.scrollTo(0,0)}
+      else{document.getElementById('gate-err').textContent='That code isn\u2019t right.';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')}});
+  })();
+  </script>
+
+  <!-- SVG sprite: the Pandoma mark + small globe used as the "O" in the wordmark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 60 96">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="34" cy="28" r="22"/>
+        <ellipse cx="34" cy="28" rx="9" ry="22"/>
+        <line x1="12" y1="28" x2="56" y2="28"/>
+        <line x1="12" y1="28" x2="12" y2="86"/>
+      </g>
+      <circle cx="12" cy="89.5" r="2.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="globe-o" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.4">
+        <circle cx="24" cy="24" r="21"/>
+        <ellipse cx="24" cy="24" rx="8.5" ry="21"/>
+        <line x1="3" y1="24" x2="45" y2="24"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Announcement -->
+  <div class="announce" role="note">
+    <div class="announce__track">
+      <span>No. 01 has sold out — thank you</span><span class="dot">✦</span>
+      <span>No. 02 is on the bench</span><span class="dot">✦</span>
+      <span><a href="#waitlist">Join the list</a></span><span class="dot">✦</span>
+      <span>New lots of Dhofar frankincense &amp; Tuscan orris in Matières</span><span class="dot">✦</span>
+      <span>No. 01 has sold out — thank you</span><span class="dot">✦</span>
+      <span>No. 02 is on the bench</span><span class="dot">✦</span>
+      <span><a href="#waitlist">Join the list</a></span><span class="dot">✦</span>
+      <span>New lots of Dhofar frankincense &amp; Tuscan orris in Matières</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <nav class="nav__left" aria-label="Primary">
+      <a href="#maison" id="nav-maison">Maison</a>
+      <a href="#matieres" id="nav-matieres">Matières</a>
+      <a href="#atlas" id="nav-atlas">Atlas</a>
+      <a href="#about" id="nav-about">About</a>
+    </nav>
+    <a href="#top" class="logo" id="logo" aria-label="Pandoma — home">
+      <svg class="logo__mark"><use href="#mark"/></svg>
+      <span class="wordmark">PAND<svg class="wordmark__o"><use href="#globe-o"/></svg>MA</span>
+    </a>
+    <div class="nav__right">
+      <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener" class="nav__social" id="nav-instagram">Instagram</a>
+      <a href="https://www.tiktok.com/@pandoma" target="_blank" rel="noopener" class="nav__social" id="nav-tiktok">TikTok</a>
+      <button class="cart-btn" id="cart-open" aria-label="Open cart">Bag <span class="cart-count" id="cart-count">0</span></button>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">Menu <span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="#maison">Maison</a><a href="#matieres">Matières</a><a href="#atlas">Atlas</a><a href="#about">About</a>
+    <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener">Instagram ↗ &nbsp; TikTok ↗</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow reveal">Maison de parfum <span class="sep">/</span> Matières premières</p>
+        <h1 class="hero__title reveal">
+          Perfume, and the <em>raw matter</em> it’s made from.
+        </h1>
+        <p class="hero__lede reveal">
+          Pandoma is a small perfume house and a dealer in perfumery materials —
+          oud from Assam, orris from Tuscany, frankincense from Dhofar —
+          sold by the lot to perfumers, makers and the quietly obsessed.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#matieres" class="btn btn--ink" id="hero-shop">Shop the Matières</a>
+          <a href="#waitlist" class="btn btn--line" id="hero-waitlist">No. 02 waitlist</a>
+        </div>
+        <dl class="hero__facts reveal">
+          <div><dt>Materials</dt><dd>16</dd></div>
+          <div><dt>Origins</dt><dd>15 countries</dd></div>
+          <div><dt>No. 01</dt><dd class="red">Sold out</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__visual">
+        <figure class="bottle" id="bottle">
+          <img src="assets/hero.jpg" alt="Pandoma No. 01 — a heavy glass flacon with a brushed brass cap on a travertine block" />
+          <!-- Printed label laid onto the blank paper label in the photograph -->
+          <div class="bottle__label" aria-hidden="true">
+            <svg class="bottle__mark"><use href="#mark"/></svg>
+            <span class="bottle__name">PANDOMA</span>
+            <span class="bottle__rule"></span>
+            <span class="bottle__no">Nº 01</span>
+            <span class="bottle__meta">Eau de Parfum<br/>50 ml · 1.7 fl oz</span>
+          </div>
+          <figcaption class="bottle__cap">
+            <span>Fig. 1</span> No. 01, first edition. Photographed before it was gone.
+          </figcaption>
+        </figure>
+
+        <a href="#maison" class="stamp" aria-label="No. 01 — sold out">
+          <svg viewBox="0 0 200 200" class="stamp__ring">
+            <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text><textPath href="#circ">NO. 01 — SOLD OUT — THANK YOU — NO. 01 — SOLD OUT — THANK YOU — </textPath></text>
+          </svg>
+          <span class="stamp__core">Sold<br/>out</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ORIGINS TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="ticker"></div>
+    </div>
+
+    <!-- MAISON / NO. 01 -->
+    <section class="maison" id="maison">
+      <div class="section-head">
+        <span class="section-head__no">§ 01</span>
+        <span class="section-head__title">Maison</span>
+        <span class="section-head__rule"></span>
+        <span class="section-head__aside">The perfumes</span>
+      </div>
+
+      <div class="maison__grid">
+        <div class="maison__number reveal" aria-hidden="true">
+          <span>01</span>
+        </div>
+
+        <div class="maison__body">
+          <h2 class="display reveal">The first one <em>sold out.</em></h2>
+          <p class="lede reveal">
+            Every bottle. The first edition of No. 01 is gone — thank you to everyone who took a chance on
+            a new house. We won’t be re-pressing it as it was. No. 02 is on the bench now.
+          </p>
+
+          <div class="pyramid reveal">
+            <div class="pyramid__row">
+              <span class="pyramid__k">Top</span>
+              <span class="pyramid__v">Pink pepper, Guatemalan cardamom, bergamot</span>
+            </div>
+            <div class="pyramid__row">
+              <span class="pyramid__k">Heart</span>
+              <span class="pyramid__v">Orris butter, saffron, Rose de Mai</span>
+            </div>
+            <div class="pyramid__row">
+              <span class="pyramid__k">Base</span>
+              <span class="pyramid__v">Assam oud, Haitian vetiver, labdanum, ambrette</span>
+            </div>
+            <div class="pyramid__row pyramid__row--status">
+              <span class="pyramid__k">Status</span>
+              <span class="pyramid__v"><s>50 ml — Eau de Parfum</s> <strong class="red">Sold out</strong></span>
+            </div>
+          </div>
+
+          <form class="waitlist reveal" id="waitlist" novalidate>
+            <label for="waitlist-email" class="waitlist__label">Be first for No. 02</label>
+            <div class="waitlist__row">
+              <input type="email" id="waitlist-email" placeholder="your@email.com" autocomplete="email" required />
+              <button type="submit" class="btn btn--ink" id="waitlist-submit">Notify me</button>
+            </div>
+            <p class="waitlist__msg" id="waitlist-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATIÈRES -->
+    <section class="matieres" id="matieres">
+      <div class="section-head">
+        <span class="section-head__no">§ 02</span>
+        <span class="section-head__title">Matières</span>
+        <span class="section-head__rule"></span>
+        <span class="section-head__aside">Raw materials, unblended</span>
+      </div>
+
+      <div class="matieres__intro">
+        <h2 class="display reveal">The materials, <em>on their own.</em></h2>
+        <p class="lede reveal">
+          The same materials that go into our bottles, offered unblended. Every lot is labelled with its
+          origin, its botany and how it was extracted. Small lots, sourced directly or through one
+          trusted hand. When a lot is gone, it’s gone.
+        </p>
+      </div>
+
+      <figure class="plate reveal">
+        <img src="assets/flatlay.jpg" alt="Raw perfumery materials laid out on handmade paper: oud chips, orris root, frankincense, vetiver, saffron, vanilla, rose buds and ambrette seed" loading="lazy" />
+        <figcaption>
+          <ol class="plate__key">
+            <li>Oud</li><li>Orris</li><li>Frankincense</li><li>Vetiver</li>
+            <li>Saffron</li><li>Vanilla</li><li>Rose de Mai</li><li>Ambrette</li>
+          </ol>
+          <span class="plate__fig">Plate II — From the current lots</span>
+        </figcaption>
+      </figure>
+
+      <!-- Featured lots -->
+      <div class="featured">
+        <article class="feature reveal" data-id="oud">
+          <div class="feature__img"><img src="assets/oud.jpg" alt="Agarwood chips in a pale ceramic dish" loading="lazy" /></div>
+          <div class="feature__meta">
+            <span class="mono">Lot 001 · Assam, India</span>
+            <h3>Oud <em>Aquilaria agallocha</em></h3>
+            <p>Wild-harvested, hydrodistilled in copper. Leather, smoke and something like dark honey.</p>
+            <button class="link-add" data-add="oud" id="feature-add-oud">Add to bag — from $48</button>
+          </div>
+        </article>
+        <article class="feature reveal" data-id="saffron">
+          <div class="feature__img"><img src="assets/saffron.jpg" alt="Saffron threads spilling from a glassine envelope" loading="lazy" /></div>
+          <div class="feature__meta">
+            <span class="mono">Lot 003 · Khorasan, Iran</span>
+            <h3>Saffron <em>Crocus sativus</em></h3>
+            <p>Absolute from hand-picked negin threads. Metallic honey, hay and soft suede.</p>
+            <button class="link-add" data-add="saffron" id="feature-add-saffron">Add to bag — from $36</button>
+          </div>
+        </article>
+        <article class="feature reveal" data-id="orris">
+          <div class="feature__img"><img src="assets/orris.jpg" alt="Dried orris root, an iris flower and a vial of orris butter" loading="lazy" /></div>
+          <div class="feature__meta">
+            <span class="mono">Lot 002 · Florence, Tuscany</span>
+            <h3>Orris butter <em>Iris pallida</em></h3>
+            <p>Rhizomes aged three years before distilling. Powder, violet and cold earth.</p>
+            <button class="link-add" data-add="orris" id="feature-add-orris">Add to bag — from $54</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Catalogue -->
+      <div class="catalogue">
+        <div class="catalogue__bar">
+          <h3 class="catalogue__title">The catalogue <span class="mono" id="cat-count">16 lots</span></h3>
+          <div class="filters" role="tablist" aria-label="Filter by family" id="filters">
+            <button class="filter is-active" data-filter="all" role="tab" aria-selected="true" id="filter-all">All</button>
+            <button class="filter" data-filter="Woods" role="tab" aria-selected="false" id="filter-woods">Woods</button>
+            <button class="filter" data-filter="Resins" role="tab" aria-selected="false" id="filter-resins">Resins</button>
+            <button class="filter" data-filter="Roots" role="tab" aria-selected="false" id="filter-roots">Roots</button>
+            <button class="filter" data-filter="Florals" role="tab" aria-selected="false" id="filter-florals">Florals</button>
+            <button class="filter" data-filter="Spices" role="tab" aria-selected="false" id="filter-spices">Spices</button>
+            <button class="filter" data-filter="Seeds" role="tab" aria-selected="false" id="filter-seeds">Seeds</button>
+          </div>
+        </div>
+        <div class="specimens" id="specimens"></div>
+      </div>
+    </section>
+
+    <!-- ATLAS -->
+    <section class="atlas" id="atlas">
+      <div class="section-head">
+        <span class="section-head__no">§ 03</span>
+        <span class="section-head__title">Atlas</span>
+        <span class="section-head__rule"></span>
+        <span class="section-head__aside">Where it comes from</span>
+      </div>
+
+      <div class="atlas__grid">
+        <div class="atlas__copy">
+          <h2 class="display reveal">Sixteen materials. <em>Five continents.</em></h2>
+          <p class="lede reveal">No map, just the coordinates. Each point is a place a material grows, is harvested, or is distilled. Hover a point — or pick from the list.</p>
+          <div class="atlas__detail" id="atlas-detail" aria-live="polite">
+            <span class="mono" id="ad-coords">—</span>
+            <h3 id="ad-name">Choose a point</h3>
+            <p id="ad-text">Every lot ships with a card stating its origin, botanical name and extraction method.</p>
+          </div>
+        </div>
+        <div class="atlas__map reveal">
+          <svg id="atlas-svg" viewBox="0 0 1000 520" role="img" aria-label="Plot of material origins by latitude and longitude"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCING -->
+    <section class="sourcing" id="sourcing">
+      <figure class="sourcing__img reveal">
+        <img src="assets/sourcing.jpg" alt="Hands holding frankincense resin tears in the hills of Dhofar, Oman" loading="lazy" />
+        <figcaption><span>Fig. 3</span> Boswellia sacra, Dhofar. Hojari grade.</figcaption>
+      </figure>
+      <div class="sourcing__copy">
+        <span class="mono">On sourcing</span>
+        <h2 class="display reveal">Short chains. <em>Named places.</em></h2>
+        <ol class="principles">
+          <li class="reveal"><span class="principles__n">i.</span><div><h4>One hand, at most</h4><p>Materials come straight from growers and distillers, or through a single trusted trader. Nothing anonymous.</p></div></li>
+          <li class="reveal"><span class="principles__n">ii.</span><div><h4>Labelled like specimens</h4><p>Botanical name, origin, harvest, extraction. If we don’t know it, we say so on the card.</p></div></li>
+          <li class="reveal"><span class="principles__n">iii.</span><div><h4>Small lots, no restocks for show</h4><p>We buy what we can verify. When a lot runs out, the next one gets a new number.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ABOUT / FOUNDER -->
+    <section class="about" id="about">
+      <div class="section-head">
+        <span class="section-head__no">§ 04</span>
+        <span class="section-head__title">About</span>
+        <span class="section-head__rule"></span>
+        <span class="section-head__aside">The house</span>
+      </div>
+      <div class="about__grid">
+        <p class="about__big reveal">
+          Pandoma is run by <span class="u">Jay&nbsp;Prather</span>. He’s seventeen.
+          He sources the materials, composes the perfumes and answers every email himself.
+          The first perfume sold out. The second is coming. In between, he’s opening up the
+          cabinet — <em>the raw materials are for sale.</em>
+        </p>
+        <div class="about__sign reveal">
+          <span class="signature">Jay Prather</span>
+          <span class="mono">Founder &amp; perfumer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="social" id="social">
+      <div class="social__head">
+        <h2 class="display reveal">Follow the <em>bench.</em></h2>
+        <div class="social__links reveal">
+          <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener" id="social-instagram">
+            <span class="mono">Instagram</span><span class="handle">@pandoma</span><span class="arrow">↗</span>
+          </a>
+          <a href="https://www.tiktok.com/@pandoma" target="_blank" rel="noopener" id="social-tiktok">
+            <span class="mono">TikTok</span><span class="handle">@pandoma</span><span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="social__strip">
+        <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener" class="tile"><img src="assets/hero.jpg" alt="" loading="lazy" /></a>
+        <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener" class="tile"><img src="assets/saffron.jpg" alt="" loading="lazy" /></a>
+        <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener" class="tile"><img src="assets/sourcing.jpg" alt="" loading="lazy" /></a>
+        <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener" class="tile"><img src="assets/orris.jpg" alt="" loading="lazy" /></a>
+        <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener" class="tile"><img src="assets/oud.jpg" alt="" loading="lazy" /></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <form class="footer__news" id="news-form" novalidate>
+        <label for="news-email" class="mono">Letters from the bench</label>
+        <p>Infrequent. New lots, and word on No. 02.</p>
+        <div class="waitlist__row">
+          <input type="email" id="news-email" placeholder="your@email.com" autocomplete="email" required />
+          <button type="submit" class="btn btn--ink" id="news-submit">Subscribe</button>
+        </div>
+        <p class="waitlist__msg" id="news-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="footer__cols">
+        <div>
+          <span class="mono">Shop</span>
+          <a href="#maison">Maison</a><a href="#matieres">Matières</a><a href="#atlas">Atlas</a>
+        </div>
+        <div>
+          <span class="mono">House</span>
+          <a href="#about">About</a><a href="#sourcing">Sourcing</a><a href="mailto:hello@pandoma.com">hello@pandoma.com</a>
+        </div>
+        <div>
+          <span class="mono">Elsewhere</span>
+          <a href="https://www.instagram.com/pandoma" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@pandoma" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__mark" aria-hidden="true">
+      <span class="wordmark wordmark--giant">PAND<svg class="wordmark__o"><use href="#globe-o"/></svg>MA</span>
+    </div>
+    <div class="footer__base">
+      <span>© <span id="year"></span> Pandoma</span>
+      <span>Materials are sold for perfumery use. Not for ingestion.</span>
+      <span>Made by hand, mostly after school.</span>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Your bag</h3>
+      <button class="drawer__close" id="cart-close" aria-label="Close bag">Close</button>
+    </div>
+    <div class="drawer__items" id="cart-items"></div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span>Subtotal</span><span id="cart-total">$0</span></div>
+      <p class="drawer__note">Shipping calculated at checkout. Each lot ships with its specimen card.</p>
+      <button class="btn btn--ink btn--full" id="checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
